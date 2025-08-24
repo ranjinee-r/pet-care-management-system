@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petiverse</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css">
+</head>
+<style>
+    .r1{
+        background-image: url("https://images.pexels.com/photos/2607544/pexels-photo-2607544.jpeg");
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+        z-index: 1;
+        position: relative;
+        min-height: 100vh;
+    }
+    .r1::before{
+        z-index: -1;
+        top: 0;
+        left: 0;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.585);
+        content: "";
+    }
+
+    h1 {
+        font-size: 3rem;
+        font-weight: bold;
+    }
+
+    .c1 p {
+        font-size: 1.25rem;
+        margin-top: 1rem;
+    }
+
+    .hero-button {
+        margin-top: 2rem;
+        padding: 0.7rem 1.5rem;
+        font-size: 1rem;
+        border: none;
+        border-radius: 50px;
+        background-color: #f7c04a;
+        color: black;
+        text-decoration: none;
+    }
+
+    .navbar-button {
+        margin-top: 0.2rem;
+        padding: 0.2rem 3.0rem;
+        font-size: 1rem;
+        border: none;
+        border-radius: 50px;
+        background-color: #f7c04a;
+        color: black;
+        text-decoration: none;
+    }
+
+    .navbar-button:hover {
+        background-color: #e6ad39;
+        color: black;
+    }
+
+    .hero-button:hover {
+        background-color: #e6ad39;
+        color: black;
+    }
+
+    .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgb(0,0,0)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    @media (max-width: 768px) {
+        .c1 {
+            text-align: center;
+            padding: 2rem 0;
+        }
+    }
+
+    .navbar-brand{
+        font-weight: bold;
+        font-size: 20px;
+        color: #f7c04a;
+    }
+
+    .navbar-brand:hover{
+        color: white;
+    }
+
+    .nav-link{
+        color: #f7c04a;
+    }
+
+    .nav-link:hover{
+        color: white;
+    }
+
+    .hero-card{
+        padding: 30px 30px;
+        text-align: center;
+        color: #f7c04a;
+        background-color: rgba(22, 22, 22, 0.5);
+        border-radius: 15px;
+        backdrop-filter: blur(10px);
+        transition: transform 0.3s ease;
+    }
+
+    .hero-card:hover{
+        transform:translateY(-5px);
+    }
+
+    .hero-table td{
+        padding: 10px;
+    }
+
+    .about-img{
+        max-width: 100%;
+        max-height: 100%;
+    }
+
+    .about-border{
+        border-left: 5px solid #f7c04a;
+    }
+    .yellow{
+        color: #f7c04a;
+    }
+    .service-card{
+        background-color: white;
+        color: black;
+        text-align: left;
+        border-style: none;
+        padding: 10px 15px;
+        border-radius: 10px;
+        max-width: 500px;
+        max-height: 300px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    }
+    .circle-icon{
+        background-color: #f7c04a;
+        padding: 20px;
+        border-radius: 100%;
+        font-size: 24px;
+        color: white;
+        width: 70px;
+        height: 70px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .service-card:hover .circle-icon{
+        background-color: white;
+        color: #f7c04a;
+    }
+    .service-card:hover{
+        background-color: #f7c04a;
+        color: white;
+        transform: translateY(-5px);
+        box-shadow: 0 5px 10px rgba(66, 93, 66, 0.6);
+    }
+    .scroll-container {
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    gap: 15px;
+    padding: 20px;
+    }
+
+    .scroll-container::-webkit-scrollbar {
+        display: none; 
+    }
+    .c3{
+        padding-bottom: 60px;
+    }
+    .why-choose-us{
+    background-color: white;
+    padding: 5px 10px;
+    max-width: 300px;
+    border-radius: 20px;
+    border-style: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+    text-align: center;
+    }
+    .circle-icon2{
+        background-color: #f7c04a71;
+        padding: 20px;
+        border-radius: 100%;
+        font-size: 24px;
+        color: #f7c04a;
+        width: 70px;
+        height: 70px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .why-choose-us:hover{
+        border: 1px solid #f7c04a;
+        transform: translateY(-5px);
+        box-shadow: 0 5px 10px rgba(66, 93, 66, 0.6);
+    }
+    .why-choose-us:hover .circle-icon2{
+        background-color: #f7c04a;
+        color: white;
+        zoom: 120%;
+    }
+</style>
+<body>
+    <div class="container-fluid">
+        <div class="row r1">
+            <div class="col-lg-12 p-lg-5 c1">
+                <nav class="navbar navbar-expand-lg">
+                    <a class="navbar-brand ms-4" href="#">PETIVERSE</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                        <ul class="navbar-nav ms-auto">
+                            <li class="nav-item">
+                            <a class="nav-link active ms-3" aria-current="page" href="#">Home</a>
+                            </li>
+                            <li class="nav-item">
+                            <a class="nav-link ms-3" href="#about">About</a>
+                            </li>
+                            <li class="nav-item">
+                            <a class="nav-link ms-3" href="#services">Services</a>
+                            </li>
+                            <li class="nav-item">
+                            <a class="nav-link ms-3" href="#product">Products</a>
+                            </li>
+                            <li class="nav-item">
+                            <a class="nav-link ms-3" href="#">Contact</a>
+                            </li>
+                            <li class="nav-item">
+                            <a class="nav-link text-dark px-4 ms-3 me-5 navbar-button" href="#">Login</a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+            <div class="col-lg-7 p-lg-5 c1">
+                <h1 class="text-white">A whole universe of pets.</h1>
+                <p class="text-white">Discover adoption, care, products, and stories that make tails wag and whiskers purr.</p><br>
+                <a href="" class="hero-button">Explore More</a>
+            </div>
+            <div class="col-lg-5 p-lg-5 c1">
+                <table class="hero-table">
+                    <tr>
+                        <td>
+                            <div class="hero-card" >
+                            <div class="card-body">
+                                <i class="fas fa-shopping-cart"></i>  
+                                <p class="card-text">Shop with Love</p>
+                            </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="hero-card">
+                            <div class="card-body">
+                                <i class="fas fa-dog"></i>  
+                                <p class="card-text">A Tail of Happiness</p>
+                            </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="hero-card">
+                            <div class="card-body">
+                                <i class="fas fa-home"></i>   
+                                <p class="card-text">Bring Home Joy</p>
+                            </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="hero-card">
+                            <div class="card-body">
+                                <i class="fas fa-heart"></i>
+                                <p class="card-text">Care You Can Trust</p>
+                            </div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="row r2">
+            <div class="col-lg-6 p-5 c2">
+                <img src="https://images.pexels.com/photos/3299905/pexels-photo-3299905.jpeg" class="about-img">
+            </div>
+            <div class="col-lg-6 p-5 c2">
+                <div class="about-border px-4">
+                    <h5 class="yellow">ABOUT US</h5>
+                    <h2>Welcome to Petiverse <br> Your Complete Pet Companion Platform!</h2>
+                </div>
+                <div class="pt-5 fs-5">
+                    <p>At Petiverse, we believe that pets deserve more than just care they deserve convenience, comfort, and connection. Our web-based Pet Store Management System is designed to bring everything a pet owner, seller, or trainer needs into one digital platform. Whether you're buying a new furry friend, selling pet accessories, connecting with professional trainers, or managing vaccination schedules we make it effortless.</p>
+                    <p>We're not just a pet store; we're a <b>one-stop ecosystem</b> for pets, owners, vets, and trainers. From managing pet records to booking health checkups, we streamline it all with efficiency, accuracy, and ease. Petiverse is where technology meets tail wags and happy paws.</p>
+                </div>
+            </div>
+        </div>
+        <div class="row r3 p-5">
+            <div class="col-lg-12 c3">
+                <div class="about-border px-4">
+                    <h5 class="yellow">SERVICES</h5>
+                    <h2>More than a store <br> A Full Service Pet Experience</h2>
+                </div>
+            </div>
+            <div class="scroll-container c3">
+                <div class="col-lg-4">
+                    <div class="card service-card">
+                        <div class="card-body">
+                            <i class="fa-solid fa-heart circle-icon"></i><br><br>
+                            <h5 class="card-title">Pet Listing & Adoption</h5>
+                            <p class="card-text">Buy, sell, or adopt pets through a user-friendly platform connecting pet lovers and sellers.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card service-card">
+                        <div class="card-body">
+                            <i class="fa-solid fa-basket-shopping circle-icon"></i><br><br>
+                            <h5 class="card-title">Pet Food & Accessories Shop</h5>
+                            <p class="card-text">Order quality pet food, toys, grooming tools, and accessories all in one place.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card service-card">
+                        <div class="card-body">
+                            <i class="fa-solid fa-notes-medical circle-icon"></i><br><br>
+                            <h5 class="card-title">Vaccination & Health Records</h5>
+                            <p class="card-text">Track your pet's vaccination history and receive timely health reminders.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card service-card">
+                        <div class="card-body">
+                            <i class="fa-solid fa-circle-play circle-icon"></i><br><br>
+                            <h5 class="card-title">Training Videos & Tips</h5>
+                            <p class="card-text">Access pet training videos and health tips shared by professional trainers.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card service-card">
+                        <div class="card-body">
+                            <i class="fa-solid fa-credit-card circle-icon"></i><br><br>
+                            <h5 class="card-title">Order & Payment Tracking</h5>
+                            <p class="card-text">View your order history, manage cart items, and track payments securely.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card service-card">
+                        <div class="card-body">
+                            <i class="fa-solid fa-comments circle-icon"></i><br><br>
+                            <h5 class="card-title">Live Chat with Trainers</h5>
+                            <p class="card-text">Get expert guidance anytime through instant messaging with professionals.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card service-card">
+                        <div class="card-body">
+                            <i class="fa-solid fa-id-badge circle-icon"></i><br><br>
+                            <h5 class="card-title">Pet Store & Trainer Registration</h5>
+                            <p class="card-text">Pet stores and trainers can register, manage profiles, and connect with users directly.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row r4">
+            <div class="col-lg-6 p-5 c2">
+                <img src="https://images.pexels.com/photos/3299905/pexels-photo-3299905.jpeg" class="about-img">
+            </div>
+            <div class="col-lg-6 p-5 c2">
+                <div class="about-border px-4">
+                    <h5 class="yellow">WHY CHOOSE US?</h5>
+                    <h2>Because Your Pets Deserve the Best</h2>
+                </div>
+                <div class="pt-5 fs-5">
+                    <p>At Petiverse, we believe pet care should be simple, smart, and accessible to everyone. Our platform brings together everything you need from buying and selling pets to connecting with trainers and vets all in one place. With powerful automation, secure transactions, and an easy-to-use interface, we ensure that both pet lovers and store owners can manage their needs quickly and efficiently. Whether you’re looking for trusted accessories, booking a health checkup, or learning expert tips, Petiverse is your complete companion in the world of pets.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 p-5">
+                <div class="card why-choose-us">
+                    <div class="card-body">
+                        <i class="fas fa-paw circle-icon2"></i><br><br>
+                        <h5 class="card-title">All-in-One Platform</h5><br>
+                        <p class="card-text">Pets, trainers, vets, food, and accessories all in one seamless platform for complete pet care management.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 p-5">
+                <div class="card why-choose-us">
+                    <div class="card-body">
+                        <i class="fas fa-bolt circle-icon2"></i><br><br>
+                        <h5 class="card-title">Smart & Fast</h5><br>
+                        <p class="card-text">Automated processes deliver instant responses and real-time updates to save time and enhance efficiency.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 p-5">
+                <div class="card why-choose-us">
+                    <div class="card-body">
+                        <i class="fas fa-smile circle-icon2"></i><br><br>
+                        <h5 class="card-title">User-Friendly</h5><br>
+                        <p class="card-text">Intuitive and easy-to-use interface ensures a smooth experience for all users, regardless of technical skills.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 p-5">
+                <div class="card why-choose-us">
+                    <div class="card-body">
+                        <i class="fas fa-shield circle-icon2"></i><br><br>
+                        <h5 class="card-title">Reliable & Secure</h5><br>
+                        <p class="card-text">Accurate information and safe, trusted transactions protect your data and give peace of mind.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const scroll_container=document.querySelectorAll('.scroll-container')
+        scroll_container.forEach(scroll_container => {
+            let scroll_amount=0;
+            const scrollstep=300;
+            const delay=2500;
+            function autoscroll(){
+                if(scroll_amount>=scroll_container.scrollWidth-scroll_container.clientWidth){
+                    scroll_amount=0;
+                }
+                else{
+                    scroll_amount+=scrollstep;
+                }
+                scroll_container.scrollTo({
+                    left: scroll_amount,
+                    behavior: "smooth"
+                });
+            }
+            setInterval(autoscroll,delay);
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
