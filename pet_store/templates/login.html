@@ -48,11 +48,6 @@
         color: black;
     }
 
-    .navbar-toggler-icon {
-        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgb(0,0,0)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-    }
-
-
     .c1 button:hover {
         background-color: #e6ad39;
 
@@ -86,51 +81,12 @@
             padding: 2rem 0;
         }
     }
-    .navbar-brand{
-        font-weight: bold;
-        font-size: 20px;
-        color: #f7c04a;
-    }
-    .nav-link{
-        color: #f7c04a;
-    }
+
 </style>
 <body>
     <div class="container-fluid">
-        <div class="row r1">
-            <div class="col-lg-12 c1">
-                <nav class="navbar navbar-expand-lg">
-                    <a class="navbar-brand ms-4" href="#">PETIVERSE</a>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                    </button>
-                    <div class="collapse navbar-collapse" id="navbarNavDropdown">
-                        <ul class="navbar-nav ms-auto">
-                            <li class="nav-item">
-                            <a class="nav-link active ms-3" aria-current="page" href="#">Home</a>
-                            </li>
-                            <li class="nav-item">
-                            <a class="nav-link ms-3" href="#about">About</a>
-                            </li>
-                            <li class="nav-item">
-                            <a class="nav-link ms-3" href="#services">Services</a>
-                            </li>
-                            <li class="nav-item">
-                            <a class="nav-link ms-3" href="#product">Products</a>
-                            </li>
-                            <li class="nav-item">
-                            <a class="nav-link ms-3 me-5" href="#">Contact</a>
-                            </li>
-                        </ul>
-                    </div>
-                </nav>
-            </div>
-            <div class="col-lg-8 p-lg-5 c1">
-                <h1 class="text-white">A whole universe of pets.</h1>
-                <p class="text-white">Discover adoption, care, products, and stories that make tails wag and whiskers purr.</p>
-                <button>Explore More</button>
-            </div>
-            <div class="col-lg-4 p-lg-5">
+        <div class="row r1 d-flex justify-content-center align-items-center">
+            <div class="col-lg-4 col-md-6 col-sm-8 p-lg-5">
                 <div class="card shadow-lg p-4 text-center">
                     <h2 class="text-center p-lg-3">Login</h2>
                     <form action="" method="post">
@@ -138,7 +94,7 @@
                         <input type="text" id="password" name="password" class="form-control" placeholder="Enter Password"><br>
                         <input type="submit" name="submit" id="submit" value="Login"><br>
                     </form><br>
-                    <p>Don't have an account? <a href="register">Register Here</a></p>
+                    <p>Don't have an account? <a href="/register">Register Here</a></p>
                 </div>
             </div>
         </div>

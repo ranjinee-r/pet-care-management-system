@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petiverse</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css">
+</head>
+<style>
+    .r1{
+        background-image: url("https://images.pexels.com/photos/2607544/pexels-photo-2607544.jpeg");
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+        z-index: 1;
+        position: relative;
+        min-height: 100vh;
+    }
+    .r1::before{
+        z-index: -1;
+        top: 0;
+        left: 0;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.585);
+        content: "";
+    }
+
+    h1 {
+        font-size: 3rem;
+        font-weight: bold;
+    }
+
+    .c1 p {
+        font-size: 1.25rem;
+        margin-top: 1rem;
+    }
+
+    .hero-button {
+        margin-top: 2rem;
+        padding: 0.7rem 1.5rem;
+        font-size: 1rem;
+        border: none;
+        border-radius: 50px;
+        background-color: #f7c04a;
+        color: black;
+        text-decoration: none;
+    }
+
+    .navbar-button {
+        margin-top: 0.2rem;
+        padding: 0.2rem 3.0rem;
+        font-size: 1rem;
+        border: none;
+        border-radius: 50px;
+        background-color: #f7c04a;
+        color: black;
+        text-decoration: none;
+    }
+
+    .navbar-button:hover {
+        background-color: #e6ad39;
+        color: black;
+    }
+
+    .hero-button:hover {
+        background-color: #e6ad39;
+        color: black;
+    }
+
+    .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgb(0,0,0)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    @media (max-width: 768px) {
+        .c1 {
+            text-align: center;
+            padding: 2rem 0;
+        }
+    }
+
+    .navbar-brand{
+        font-weight: bold;
+        font-size: 20px;
+        color: #f7c04a;
+    }
+
+    .navbar-brand:hover{
+        color: white;
+    }
+
+    .nav-link{
+        color: #f7c04a;
+    }
+
+    .nav-link:hover{
+        color: white;
+    }
+
+    .hero-card{
+        padding: 30px 30px;
+        text-align: center;
+        color: #f7c04a;
+        background-color: rgba(22, 22, 22, 0.5);
+        border-radius: 15px;
+        backdrop-filter: blur(10px);
+        transition: transform 0.3s ease;
+    }
+
+    .hero-card:hover{
+        transform:translateY(-5px);
+    }
+
+    .hero-table td{
+        padding: 10px;
+    }
+
+    .about-img{
+        max-width: 100%;
+        max-height: 100%;
+    }
+
+    .about-border{
+        border-left: 5px solid #f7c04a;
+    }
+    .yellow{
+        color: #f7c04a;
+    }
+    .service-card{
+        background-color: white;
+        color: black;
+        text-align: left;
+        border-style: none;
+        padding: 10px 15px;
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .service-card:hover a{
+        color: white;
+        border-color: white;
+    }
+    .circle-icon{
+        background-color: #f7c04a;
+        padding: 20px;
+        border-radius: 100%;
+        font-size: 24px;
+        color: white;
+        width: 70px;
+        height: 70px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .service-card:hover .circle-icon{
+        background-color: white;
+        color: #f7c04a;
+    }
+    .service-card:hover{
+        background-color: #f7c04a;
+        color: white;
+        transform: translateY(-5px);
+        box-shadow: 0 5px 10px rgba(66, 93, 66, 0.6);
+    }
+    .scroll-container {
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    gap: 15px;
+    padding: 30px;
+    }
+
+    .scroll-container::-webkit-scrollbar {
+        display: none; 
+    }
+    .c3{
+        padding-bottom: 60px;
+    }
+    .why-choose-us{
+    background-color: white;
+    padding: 5px 10px;
+    max-width: 300px;
+    border-radius: 20px;
+    border-style: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease-in-out;
+    text-align: center;
+    height: 300px;
+    }
+    .circle-icon2{
+        background-color: #f7c04a71;
+        padding: 20px;
+        border-radius: 100%;
+        font-size: 24px;
+        color: #f7c04a;
+        width: 70px;
+        height: 70px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .why-choose-us:hover{
+        border: 1px solid #f7c04a;
+        transform: translateY(-5px);
+        box-shadow: 0 5px 10px rgba(66, 93, 66, 0.6);
+    }
+    .why-choose-us:hover .circle-icon2{
+        background-color: #f7c04a;
+        color: white;
+        zoom: 120%;
+    }
+
+    .profile {
+    position: relative;
+    width: 350px;
+    height: 340px;
+    border-radius: 100%;
+    overflow: hidden;
+    margin: auto;
+    }
+
+    .info{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 100%;
+    background-color: rgba(0, 0, 0, 0.5); 
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    text-align: center;
+    }
+
+    .profile:hover .info{
+    opacity: 1;
+    }
+
+    .info h3,
+    .info p {
+    margin: 0;
+    font-size: 14px;
+    }
+    .circle-icon3{
+        border-radius: 100%;
+        width: 350px;
+        height: 340px;
+        object-fit:cover;
+    }
+    img{
+        border-radius: 15px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    img:hover{
+        transform: translateY(-5px);
+        box-shadow: 0 5px 10px rgba(66, 93, 66, 0.6);
+    }
+</style>
+<body>
+    <div class="container-fluid">
+        <div class="row r1">
+            <div class="col-lg-12 p-lg-5 c1">
+                <nav class="navbar navbar-expand-lg">
+                    <a class="navbar-brand ms-4" href="#">PETIVERSE</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                        <ul class="navbar-nav ms-auto">
+                            <li class="nav-item">
+                            <a class="nav-link active ms-3" aria-current="page" href="#">Home</a>
+                            </li>
+                            <li class="nav-item">
+                            <a class="nav-link ms-3" href="#about">About</a>
+                            </li>
+                            <li class="nav-item">
+                            <a class="nav-link ms-3" href="#services">Services</a>
+                            </li>
+                            <li class="nav-item">
+                            <a class="nav-link ms-3" href="#why-us">Why Us</a>
+                            </li>
+                            <li class="nav-item">
+                            <a class="nav-link ms-3" href="#product">Products</a>
+                            </li>
+                            <li class="nav-item">
+                            <a class="nav-link ms-3" href="#">Contact</a>
+                            </li>
+                            <li class="nav-item">
+                            <a class="nav-link ms-3" href="/profile"><i class="fa-solid fa-user"></i></a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+            <div class="col-lg-7 col-md-12 col-sm-12 p-lg-5 c1">
+                <h1 class="text-white">A whole universe of pets.</h1>
+                <p class="text-white">Discover adoption, care, products, and stories that make tails wag and whiskers purr.</p><br>
+                <a href="" class="hero-button">Explore More</a>
+            </div>
+            <div class="col-lg-5 col-md-12 col-sm-12 p-lg-5 c1">
+                <table class="hero-table">
+                    <tr>
+                        <td>
+                            <div class="hero-card" >
+                            <div class="card-body">
+                                <i class="fas fa-shopping-cart"></i>  
+                                <p class="card-text">Shop with Love</p>
+                            </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="hero-card">
+                            <div class="card-body">
+                                <i class="fas fa-dog"></i>  
+                                <p class="card-text">A Tail of Happiness</p>
+                            </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="hero-card">
+                            <div class="card-body">
+                                <i class="fas fa-home"></i>   
+                                <p class="card-text">Bring Home Joy</p>
+                            </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="hero-card">
+                            <div class="card-body">
+                                <i class="fas fa-heart"></i>
+                                <p class="card-text">Care You Can Trust</p>
+                            </div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div class="row r2">
+            <div class="col-lg-12 c3 p-5">
+                <div class="about-border px-4 d-flex justify-content-between align-items-center">
+                    <h5 class="yellow">Pets</h5>
+                    <a href="/add_pets" class="hero-button"><i class="fa-solid fa-plus"></i> Add Pets</a>
+                </div>
+            </div>
+                <div class="scroll-container c3">
+                    {%for pet in pets%}
+                        <div class="col-lg-4 col-md-6 col-sm-12 col-12">
+                            <div class="card service-card text-center">
+                                <div class="card-body">
+                                    <img src="/media/{{pet.pet_image}}" alt="{{pet.pet_name}}" height="150"><br><br>
+                                    <h5 class="card-title">{{ pet.pet_name }}</h5>
+                                    <p class="card-text">{{pet.pet_age}} years old - {{pet.pet_type}}</p>
+                                    <p class="card-text">Rs. {{pet.price}}</p>
+                                    <a href="/edit_pets/{{pet.id}}" class="btn btn-outline-warning"><i class="fa-solid fa-pen-to-square"></i></a> <a href="/delete_pets/{{pet.id}}" class="btn btn-outline-warning"><i class="fa-solid fa-trash"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    {%endfor%}
+                </div>
+            </div>
+        </div>
+        <div class="row r2">
+            <div class="col-lg-12 c3 p-5">
+                <div class="about-border px-4 d-flex justify-content-between align-items-center">
+                    <h5 class="yellow">Pet Foods</h5>
+                    <a href="/add_pet_foods" class="hero-button"><i class="fa-solid fa-plus"></i> Add Pet Foods</a>
+                </div>
+            </div>
+                <div class="scroll-container c3">
+                    {%for food in pet_foods%}
+                        <div class="col-lg-4 col-md-6 col-sm-12 col-12">
+                            <div class="card service-card text-center">
+                                <div class="card-body">
+                                    <img src="/media/{{food.food_image}}" alt="{{food.food_name}}" height="150"><br><br>
+                                    <h5 class="card-title">{{ food.food_name }}</h5>
+                                    <p class="card-text">Quantity: {{food.quantity}}</p>
+                                    <p class="card-text">Rs. {{food.price}}</p>
+                                    <a href="/edit_pet_foods/{{food.id}}" class="btn btn-outline-warning"><i class="fa-solid fa-pen-to-square"></i></a> <a href="/delete_pet_foods/{{food.id}}" class="btn btn-outline-warning"><i class="fa-solid fa-trash"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    {%endfor%}
+                </div>
+            </div>
+        </div>
+        <div class="row r2">
+            <div class="col-lg-12 c3 p-5">
+                <div class="about-border px-4 d-flex justify-content-between align-items-center">
+                    <h5 class="yellow">Pet Accessories</h5>
+                    <a href="/add_pet_accessories" class="hero-button"><i class="fa-solid fa-plus"></i> Add Pet Accessories</a>
+                </div>
+            </div>
+                <div class="scroll-container c3">
+                    {%for accessory in pet_accessories%}
+                        <div class="col-lg-4 col-md-6 col-sm-12 col-12">
+                            <div class="card service-card text-center">
+                                <div class="card-body">
+                                    <img src="/media/{{accessory.accessory_image}}" alt="{{accessory.accessory_name}}" height="150"><br><br>
+                                    <h5 class="card-title">{{ accessory.accessory_name }}</h5>
+                                    <p class="card-text">Quantity: {{accessory.quantity}}</p>
+                                    <p class="card-text">Rs. {{accessory.price}}</p>
+                                    <a href="/edit_pet_accessories/{{accessory.id}}" class="btn btn-outline-warning"><i class="fa-solid fa-pen-to-square"></i></a> <a href="/delete_pet_accessories/{{accessory.id}}" class="btn btn-outline-warning"><i class="fa-solid fa-trash"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    {%endfor%}
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const scroll_container=document.querySelectorAll('.scroll-container')
+        scroll_container.forEach(scroll_container => {
+            let scroll_amount=0;
+            const scrollstep=300;
+            const delay=2500;
+            function autoscroll(){
+                if(scroll_amount>=scroll_container.scrollWidth-scroll_container.clientWidth){
+                    scroll_amount=0;
+                }
+                else{
+                    scroll_amount+=scrollstep;
+                }
+                scroll_container.scrollTo({
+                    left: scroll_amount,
+                    behavior: "smooth"
+                });
+            }
+            setInterval(autoscroll,delay);
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

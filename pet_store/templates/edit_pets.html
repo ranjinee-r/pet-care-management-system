@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Edit Pets</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5 mb-5">
+        <div class="card shadow-lg p-4">
+            <h1 class="text-center p-lg-3">
+                Edit Pet
+            </h1>
+            <form action="" method="post" enctype="multipart/form-data">
+                <label for="pet_name" class="form-label">Pet Name</label><br>
+                <input type="text" id="pet_name" name="pet_name" class="form-control" value="{{ pet.pet_name }}"><br>
+                <label for="pet_age" class="form-label">Pet Age</label><br>
+                <input type="number" id="pet_age" name="pet_age" class="form-control" value="{{ pet.pet_age }}"><br>
+                <label for="pet_type" class="form-label">Pet Type</label><br>
+                <input type="text" id="pet_type" name="pet_type" class="form-control" value="{{ pet.pet_type }}"><br>
+                <label for="price" class="form-label">Price</label><br>
+                <input type="number" id="price" name="price" class="form-control" value="{{ pet.price }}"><br>
+                <label for="pet_image" class="form-label">Pet Image</label><br>
+                <input type="file" id="pet_image" name="pet_image" class="form-control"><br>
+                <p>Current Image</p>
+                <img src="/media/{{ pet.pet_image }}" alt="{{ pet.pet_name }}" width="100"><br><br>
+                <input type="submit" class="btn btn-primary" value="Edit Pet" name="update" id="update">
+            </form>
+        </div>
+    </div>
+</body>
+</html>

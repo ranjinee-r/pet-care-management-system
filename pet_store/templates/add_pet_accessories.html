@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Pet Accessories</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5 mb-5">
+        <div class="card shadow-lg p-4">
+            <h1 class="text-center p-lg-3">
+                Add Pet Accessory
+            </h1>
+            <form action="" method="post" enctype="multipart/form-data">
+                <label for="accessory_name" class="form-label">Accessory Name</label><br>
+                <input type="text" id="accessory_name" name="accessory_name" class="form-control"><br>
+                <label for="quantity" class="form-label">Quantity</label><br>
+                <input type="number" id="quantity" name="quantity" class="form-control"><br>
+                <label for="price" class="form-label">Price</label><br>
+                <input type="number" id="price" name="price" class="form-control"><br>
+                <label for="accessory_image" class="form-label">Accessory Image</label><br>
+                <input type="file" id="accessory_image" name="accessory_image" class="form-control"><br>
+                <input type="submit" class="btn btn-primary" value="Add Pet Accessory" name="submit" id="submit">
+            </form>
+        </div>
+    </div>
+</body>
+</html>
